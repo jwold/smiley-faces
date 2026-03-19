@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smiley Faces</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: #fef9ef;
+            font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .header {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #2d2d2d;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #999;
+        }
+
+        /* Grid of faces */
+        .faces {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .face-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: default;
+        }
+
+        .face-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        }
+
+        /* Face base */
+        .face {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.2rem;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Eyes */
+        .eye {
+            position: absolute;
+            width: 14px;
+            height: 18px;
+            background: #2d2d2d;
+            border-radius: 50%;
+            top: 38px;
+        }
+
+        .eye::after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            top: 4px;
+            right: 2px;
+        }
+
+        .eye-left { left: 30px; }
+        .eye-right { right: 30px; }
+
+        /* Small eyes */
+        .eye-small {
+            width: 10px;
+            height: 10px;
+        }
+
+        .eye-small::after {
+            width: 3px;
+            height: 3px;
+            top: 2px;
+            right: 1px;
+        }
+
+        /* Dot eyes */
+        .eye-dot {
+            width: 8px;
+            height: 8px;
+            top: 42px;
+        }
+
+        .eye-dot::after { display: none; }
+
+        /* Closed eyes */
+        .eye-closed {
+            width: 16px;
+            height: 3px;
+            border-radius: 2px;
+            top: 45px;
+        }
+
+        .eye-closed::after { display: none; }
+
+        /* Wink */
+        .eye-wink {
+            width: 14px;
+            height: 3px;
+            border-radius: 2px;
+            top: 45px;
+        }
+
+        .eye-wink::after { display: none; }
+
+        /* Heart eyes */
+        .eye-heart {
+            width: 18px;
+            height: 16px;
+            background: none;
+            top: 38px;
+        }
+
+        .eye-heart::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #e74c6f;
+            border-radius: 50% 50% 0 0;
+            transform: rotate(-45deg);
+            left: 0;
+            top: 0;
+        }
+
+        .eye-heart::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #e74c6f;
+            border-radius: 50% 50% 0 0;
+            transform: rotate(45deg);
+            right: 0;
+            top: 0;
+        }
+
+        /* Star eyes */
+        .eye-star {
+            width: 16px;
+            height: 16px;
+            background: none;
+            top: 38px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .eye-star::after { display: none; }
+
+        /* X eyes */
+        .eye-x {
+            width: 14px;
+            height: 14px;
+            background: none;
+            top: 40px;
+        }
+
+        .eye-x::before {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 3px;
+            background: #2d2d2d;
+            border-radius: 2px;
+            top: 5px;
+            transform: rotate(45deg);
+        }
+
+        .eye-x::after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 3px;
+            background: #2d2d2d;
+            border-radius: 2px;
+            top: 5px;
+            transform: rotate(-45deg);
+        }
+
+        /* Mouths */
+        .mouth-smile {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 20px;
+            border: 4px solid #2d2d2d;
+            border-top: none;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .mouth-big-smile {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 28px;
+            background: #2d2d2d;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .mouth-big-smile::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 10px;
+            background: #e74c6f;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .mouth-grin {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 22px;
+            background: #2d2d2d;
+            border-radius: 0 0 50% 50%;
+            overflow: hidden;
+        }
+
+        .mouth-grin::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 34px;
+            height: 8px;
+            background: #fff;
+            border-radius: 0 0 40% 40%;
+        }
+
+        .mouth-open {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #2d2d2d;
+            border-radius: 50%;
+        }
+
+        .mouth-open::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 8px;
+            background: #e74c6f;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .mouth-smirk {
+            position: absolute;
+            bottom: 30px;
+            left: 55%;
+            width: 25px;
+            height: 12px;
+            border: 3px solid #2d2d2d;
+            border-top: none;
+            border-left: none;
+            border-radius: 0 0 50% 0;
+        }
+
+        .mouth-flat {
+            position: absolute;
+            bottom: 34px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: #2d2d2d;
+            border-radius: 2px;
+        }
+
+        .mouth-tongue {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 22px;
+            background: #2d2d2d;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .mouth-tongue::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 14px;
+            background: #e74c6f;
+            border-radius: 0 0 50% 50%;
+        }
+
+        .mouth-tiny {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 10px;
+            border: 3px solid #2d2d2d;
+            border-top: none;
+            border-radius: 0 0 50% 50%;
+        }
+
+        /* Blush */
+        .blush {
+            position: absolute;
+            width: 18px;
+            height: 10px;
+            background: rgba(231, 76, 111, 0.25);
+            border-radius: 50%;
+            top: 55px;
+        }
+
+        .blush-left { left: 18px; }
+        .blush-right { right: 18px; }
+
+        /* Sweat drop */
+        .sweat {
+            position: absolute;
+            top: 32px;
+            right: 22px;
+            width: 8px;
+            height: 12px;
+            background: #7ec8e3;
+            border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            font-size: 12px;
+        }
+
+        /* Face colors */
+        .face-yellow { background: #fdd835; }
+        .face-orange { background: #ffb74d; }
+        .face-pink { background: #f48fb1; }
+        .face-green { background: #81c784; }
+        .face-blue { background: #64b5f6; }
+        .face-purple { background: #b39ddb; }
+        .face-coral { background: #ff8a80; }
+        .face-mint { background: #80cbc4; }
+        .face-peach { background: #ffcc80; }
+
+        /* Labels */
+        .face-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2d2d2d;
+            margin-bottom: 0.3rem;
+        }
+
+        .face-desc {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Animations */
+        .bounce {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .wobble {
+            animation: wobble 3s ease-in-out infinite;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .spin-slow {
+            animation: spin-slow 8s linear infinite;
+        }
+
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Floating background smileys */
+        .bg-smiley {
+            position: fixed;
+            font-size: 3rem;
+            opacity: 0.06;
+            pointer-events: none;
+            animation: float-bg 12s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes float-bg {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(20deg); }
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #ccc;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5rem; }
+            .faces { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .faces { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background smileys -->
+    <div class="bg-smiley" style="top: 10%; left: 5%; animation-delay: 0s;">&#9786;</div>
+    <div class="bg-smiley" style="top: 30%; right: 8%; animation-delay: 2s;">&#9786;</div>
+    <div class="bg-smiley" style="top: 55%; left: 12%; animation-delay: 4s;">&#9786;</div>
+    <div class="bg-smiley" style="top: 75%; right: 15%; animation-delay: 6s;">&#9786;</div>
+    <div class="bg-smiley" style="top: 45%; left: 80%; animation-delay: 3s;">&#9786;</div>
+    <div class="bg-smiley" style="top: 85%; left: 40%; animation-delay: 5s;">&#9786;</div>
+
+    <div class="content">
+        <div class="header">
+            <h1>Smiley Faces</h1>
+            <p>A collection of faces having a great time</p>
+        </div>
+
+        <div class="faces">
+
+            <!-- Happy -->
+            <div class="face-card">
+                <div class="face face-yellow bounce">
+                    <div class="eye eye-left"></div>
+                    <div class="eye eye-right"></div>
+                    <div class="mouth-big-smile"></div>
+                </div>
+                <p class="face-label">Happy</p>
+                <p class="face-desc">Just pure, uncomplicated joy</p>
+            </div>
+
+            <!-- Wink -->
+            <div class="face-card">
+                <div class="face face-orange">
+                    <div class="eye eye-left"></div>
+                    <div class="eye eye-wink eye-right" style="right: 30px;"></div>
+                    <div class="mouth-smirk"></div>
+                </div>
+                <p class="face-label">Wink</p>
+                <p class="face-desc">Knows something you don't</p>
+            </div>
+
+            <!-- In Love -->
+            <div class="face-card">
+                <div class="face face-pink pulse">
+                    <div class="eye eye-heart eye-left" style="left: 28px;"></div>
+                    <div class="eye eye-heart eye-right" style="right: 28px;"></div>
+                    <div class="mouth-big-smile"></div>
+                    <div class="blush blush-left"></div>
+                    <div class="blush blush-right"></div>
+                </div>
+                <p class="face-label">In Love</p>
+                <p class="face-desc">Seeing hearts everywhere</p>
+            </div>
+
+            <!-- Grinning -->
+            <div class="face-card">
+                <div class="face face-green wobble">
+                    <div class="eye eye-left"></div>
+                    <div class="eye eye-right"></div>
+                    <div class="mouth-grin"></div>
+                </div>
+                <p class="face-label">Grinning</p>
+                <p class="face-desc">Just told a bad joke and loved it</p>
+            </div>
+
+            <!-- Surprised -->
+            <div class="face-card">
+                <div class="face face-blue">
+                    <div class="eye eye-left" style="height: 22px; width: 16px;"></div>
+                    <div class="eye eye-right" style="height: 22px; width: 16px;"></div>
+                    <div class="mouth-open"></div>
+                </div>
+                <p class="face-label">Surprised</p>
+                <p class="face-desc">Did NOT see that coming</p>
+            </div>
+
+            <!-- Chill -->
+            <div class="face-card">
+                <div class="face face-purple">
+                    <div class="eye eye-closed eye-left" style="left: 30px;"></div>
+                    <div class="eye eye-closed eye-right" style="right: 30px;"></div>
+                    <div class="mouth-smile"></div>
+                </div>
+                <p class="face-label">Chill</p>
+                <p class="face-desc">Zero stress, maximum peace</p>
+            </div>
+
+            <!-- Tongue Out -->
+            <div class="face-card">
+                <div class="face face-coral wobble">
+                    <div class="eye eye-left"></div>
+                    <div class="eye eye-wink eye-right" style="right: 30px;"></div>
+                    <div class="mouth-tongue"></div>
+                </div>
+                <p class="face-label">Tongue Out</p>
+                <p class="face-desc">Being silly and proud of it</p>
+            </div>
+
+            <!-- Starry Eyed -->
+            <div class="face-card">
+                <div class="face face-mint bounce">
+                    <div class="eye eye-star eye-left" style="left: 28px;">&#9733;</div>
+                    <div class="eye eye-star eye-right" style="right: 28px;">&#9733;</div>
+                    <div class="mouth-open" style="width: 24px; height: 24px;"></div>
+                    <span class="sparkle" style="top: 12px; left: 15px;">&#10022;</span>
+                    <span class="sparkle" style="top: 8px; right: 20px;">&#10022;</span>
+                </div>
+                <p class="face-label">Starry Eyed</p>
+                <p class="face-desc">Amazed by literally everything</p>
+            </div>
+
+            <!-- Shy -->
+            <div class="face-card">
+                <div class="face face-peach">
+                    <div class="eye eye-dot eye-left" style="left: 32px;"></div>
+                    <div class="eye eye-dot eye-right" style="right: 32px;"></div>
+                    <div class="mouth-tiny"></div>
+                    <div class="blush blush-left" style="width: 22px; height: 12px;"></div>
+                    <div class="blush blush-right" style="width: 22px; height: 12px;"></div>
+                </div>
+                <p class="face-label">Shy</p>
+                <p class="face-desc">Quietly happy about something</p>
+            </div>
+
+        </div>
+
+        <footer>
+            Have a nice day :)
+        </footer>
+    </div>
+
+</body>
+</html>
